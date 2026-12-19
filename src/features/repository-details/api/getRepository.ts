@@ -1,5 +1,4 @@
 import { apiClient } from '../../../shared/api/client';
-import { Endpoints } from '../../../shared/api/endpoints.ts';
 import type {
   RepositoryDetails,
   RepositoryDetailsDto,
@@ -28,7 +27,7 @@ export async function getRepository(
   const path = fullName.split('/').map(encodeURIComponent).join('/');
 
   const { data } = await apiClient.get<RepositoryDetailsDto>(
-    Endpoints.repositoryDetails(path),
+    `/repos/${path}`,
     {
       signal,
     },

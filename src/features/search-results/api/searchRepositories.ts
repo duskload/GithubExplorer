@@ -1,5 +1,4 @@
 import { apiClient } from '../../../shared/api/client';
-import { Endpoints } from '../../../shared/api/endpoints.ts';
 
 import type {
   SearchDto,
@@ -7,6 +6,8 @@ import type {
   SearchRepositories,
   SearchResultDto,
 } from '../types/searchResultTypes.ts';
+
+const SEARCH_REPOSITORIES_ENDPOINT = '/search/repositories';
 
 // Page size
 const PAGE_SIZE = 30;
@@ -41,7 +42,7 @@ export async function searchRepositories(
   signal?: AbortSignal,
 ): Promise<SearchRepositories> {
   const { data } = await apiClient.get<SearchDto>(
-    Endpoints.searchRepositories,
+    SEARCH_REPOSITORIES_ENDPOINT,
     {
       params: { q: query, per_page: PAGE_SIZE, page },
       signal,

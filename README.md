@@ -45,8 +45,14 @@ Picking FlashList because it's the best library for long lists of data in react 
 
 Axios for clear error states, timeouts. Netinfo for handling offline/online state.
 
+## Performance optimizations
+
+- FlashList virtualized list, it uses stable components, render predictable cards, and images. 
+- Use useMemo, memo, useCallback
+- Stable styles—only when theme is changed
+- AbortSignal for cancelling obsolete requests
+
 ## What would you improve?
 
 1. Added more test coverage
 2. Added localization, and put all copy / wording into one place and use from there (by one place I've meant on the feature level)
-

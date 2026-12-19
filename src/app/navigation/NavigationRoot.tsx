@@ -1,9 +1,9 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { SearchScreen } from '../../features/search/screens/SearchScreen';
-import { SearchResultsScreen } from '../../features/search-results/screens/SearchResultsScreen';
-import { RepositoryDetailsScreen } from '../../features/repository-details/screens/RepositoryDetailsScreen';
+import { SearchScreen } from '../../features/search';
+import { SearchResultsScreen } from '../../features/search-results';
+import { RepositoryDetailsScreen } from '../../features/repository-details';
 import { useAppTheme } from '../../shared/theme/ThemeProvider';
 import { screenTypes } from './types';
 

@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-import { BASE_URL } from './endpoints.ts';
-
+const BASE_URL = 'https://api.github.com';
 const API_TIMEOUT = 10_000;
 
 export const apiClient = axios.create({
