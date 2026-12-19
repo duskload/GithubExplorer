@@ -32,6 +32,10 @@ npm run ios
 npm run android
 ```
 
+## Android release APK
+
+[Download the Android release APK](android/app-release.apk).
+
 ## Key decisions
 
 ## Why this stack
@@ -51,6 +55,16 @@ Axios for clear error states, timeouts. Netinfo for handling offline/online stat
 - Use useMemo, memo, useCallback
 - Stable styles—only when theme is changed
 - AbortSignal for cancelling obsolete requests
+
+### Performance monitor screenshots
+
+Android results screen with the UI frame rate overlay:
+
+![Android results screen showing the UI performance overlay](docs/images/android-performance.jpg)
+
+iOS results screen with the React Native performance monitor showing RAM, UI FPS, and JS FPS:
+
+![iOS results screen showing RAM, UI FPS, and JS FPS](docs/images/ios-performance.jpg)
 
 ## What would you improve?
 
