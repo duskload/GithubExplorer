@@ -1,4 +1,3 @@
-import { useCallback } from 'react';
 import {
   Alert,
   Keyboard,
@@ -34,22 +33,27 @@ export function SearchScreen({ navigation }: Props) {
   const draft = useSearchStore(state => state.draft);
   const setDraft = useSearchStore(state => state.setDraft);
 
-  const search = useCallback(() => {
+  const search = () => {
     const query = draft.trim();
     if (!query) {
       return;
     }
     Keyboard.dismiss();
     navigation.navigate(screenTypes.searchResults, { query });
-  }, [draft, navigation]);
+  };
 
-  const chooseTheme = useCallback(() => {
-    Alert.alert('Appearance', 'Choose how the app looks.', [
-      { text: 'System', onPress: () => setMode(null) },
-      { text: 'Light', onPress: () => setMode('light') },
-      { text: 'Dark', onPress: () => setMode('dark') },
-    ], { cancelable: true });
-  }, [setMode]);
+  const chooseTheme = () => {
+    Alert.alert(
+      'Appearance',
+      'Choose how the app looks.',
+      [
+        { text: 'System', onPress: () => setMode(null) },
+        { text: 'Light', onPress: () => setMode('light') },
+        { text: 'Dark', onPress: () => setMode('dark') },
+      ],
+      { cancelable: true },
+    );
+  };
 
   return (
     <SafeAreaView style={styles.screen}>

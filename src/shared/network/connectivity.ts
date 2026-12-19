@@ -1,6 +1,7 @@
 import NetInfo from '@react-native-community/netinfo';
-import { onlineManager } from '@tanstack/react-query';
 import { AppState } from 'react-native';
+
+import { onlineManager } from '@tanstack/react-query';
 
 import type { NetInfoState } from '@react-native-community/netinfo';
 

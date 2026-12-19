@@ -31,3 +31,22 @@ npm run ios
 ```sh
 npm run android
 ```
+
+## Key decisions
+
+## Why this stack
+I choose feature-based architecture since it is easily scalable. Also, a lot of developers can work in the same codebase and never touch each other code.
+
+Picking `react-navigation/native` because it renders native components, which makes app feel more native.
+
+`@tanstack/react-query` for handling server state, and `zustand` for UI state. We don't have a complex state, otherwise I would pick redux.
+
+Picking FlashList because it's the best library for long lists of data in react native. It's built for NewArchitecture, and it does a lot of virtualization improvements under the hood.
+
+Axios for clear error states, timeouts. Netinfo for handling offline/online state.
+
+## What would you improve?
+
+1. Added more test coverage
+2. Added localization, and put all copy / wording into one place and use from there (by one place I've meant on the feature level)
+

@@ -49,7 +49,7 @@ export function ThemeProvider({ children }: Props) {
     };
   }, [hydrated]);
 
-  const isDark = (mode ?? systemScheme) !== ThemeType.light;
+  const isDark = (mode ?? systemScheme ?? ThemeType.light) === ThemeType.dark;
 
   const value = useMemo<ThemeContextValue>(
     () => ({

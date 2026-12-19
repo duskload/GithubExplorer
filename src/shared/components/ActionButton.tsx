@@ -12,6 +12,7 @@ type Props = {
 
 export function ActionButton({ label, onPress, disabled, style }: Props) {
   const styles = useThemedStyles(createStyles);
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -20,9 +21,9 @@ export function ActionButton({ label, onPress, disabled, style }: Props) {
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
+        style,
         disabled && styles.disabled,
         pressed && styles.pressed,
-        style,
       ]}
     >
       <Text style={styles.label}>{label}</Text>
