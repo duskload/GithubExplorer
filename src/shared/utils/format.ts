@@ -9,3 +9,14 @@ export function formatCount(count: number): string {
   }
   return `${(count / 1000).toFixed(count < 10000 ? 1 : 0)}k`;
 }
+
+export function formatDate(value: string | null | undefined): string {
+  if (!value?.trim()) {
+    return 'Not available';
+  }
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? 'Not available'
+    : date.toLocaleDateString();
+}

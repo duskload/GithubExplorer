@@ -6,19 +6,17 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { ActionButton } from '../../../shared/components/ActionButton';
 import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 
 import type { AppColors } from '../../../shared/styles/colors';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import type { RootStackParamList } from '../../../app/navigation/types';
-import { useSearchStore } from '../store/search.store';
+import { SearchForm } from '../components/SearchForm';
 import { screenTypes } from '../../../app/navigation/types';
 import { padding } from '../../../shared/theme/tokens';
 import { isIOS } from '../../../shared/utils/platform';
@@ -26,18 +24,11 @@ import { isIOS } from '../../../shared/utils/platform';
 type Props = NativeStackScreenProps<RootStackParamList, 'Search'>;
 
 export function SearchScreen({ navigation }: Props) {
-  const { colors, mode, setMode } = useAppTheme();
+  const { mode, setMode } = useAppTheme();
 
   const styles = useThemedStyles(createStyles);
 
-  const draft = useSearchStore(state => state.draft);
-  const setDraft = useSearchStore(state => state.setDraft);
-
-  const search = () => {
-    const query = draft.trim();
-    if (!query) {
-      return;
-    }
+  const search = (query: string) => {
     Keyboard.dismiss();
     navigation.navigate(screenTypes.searchResults, { query });
   };
@@ -83,27 +74,7 @@ export function SearchScreen({ navigation }: Props) {
             <Text style={styles.title}>
               Find your next{'\n'} project.
             </Text>
-            <View style={styles.form}>
-              <Text style={styles.label}>REPOSITORY SEARCH</Text>
-              <TextInput
-                accessibilityLabel="Repository search"
-                autoCapitalize="none"
-                autoCorrect={false}
-                returnKeyType="search"
-                placeholder="Try react native, rust, design system..."
-                placeholderTextColor={colors.muted}
-                value={draft}
-                onChangeText={setDraft}
-                onSubmitEditing={search}
-                style={styles.input}
-              />
-              <ActionButton
-                label="Search repositories"
-                onPress={search}
-                disabled={!draft.trim()}
-                style={styles.button}
-              />
-            </View>
+            <SearchForm onSearch={search} />
             <Text style={styles.hint}>
               Explore code, stars, languages and project activity.
             </Text>
@@ -158,25 +129,6 @@ const createStyles = (colors: AppColors) =>
       letterSpacing: -1,
       textAlign: 'center',
     },
-    form: { width: '100%', marginTop: 48 },
-    label: {
-      color: colors.muted,
-      fontSize: 11,
-      letterSpacing: 1.5,
-      fontWeight: '700',
-      marginBottom: padding.md,
-    },
-    input: {
-      color: colors.text,
-      backgroundColor: colors.surface,
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 8,
-      minHeight: 54,
-      paddingHorizontal: padding.lg,
-      fontSize: 15,
-    },
-    button: { marginTop: padding.lg },
     hint: {
       color: colors.muted,
       fontSize: 13,

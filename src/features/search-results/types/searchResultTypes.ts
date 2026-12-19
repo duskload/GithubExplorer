@@ -6,6 +6,7 @@ export type SearchResult = {
   stars: number;
   forks: number;
   ownerAvatarUrl: string;
+  updatedAt: string | null;
 };
 
 export type SearchRepositories = {
@@ -23,5 +24,6 @@ export type SearchResultDto = {
   language: string | null;
   stargazers_count: number;
   forks_count: number;
+  updated_at?: string | null;
   owner: { avatar_url: string };
 };

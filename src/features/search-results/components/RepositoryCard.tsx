@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
-import { formatCount } from '../../../shared/utils/format';
+import { formatCount, formatDate } from '../../../shared/utils/format';
 
 import type { SearchResult } from '../types/searchResultTypes';
 import type { AppColors } from '../../../shared/styles/colors';
@@ -52,6 +52,9 @@ export const RepositoryCard = memo(function RepositoryCardView({
             {repository.language}
           </Text>
         ) : null}
+        <Text numberOfLines={1} style={styles.updated}>
+          Updated: {formatDate(repository.updatedAt)}
+        </Text>
       </View>
     </Pressable>
   );
@@ -90,8 +93,14 @@ const createStyles = (colors: AppColors) =>
       flexDirection: 'row',
       alignItems: 'center',
       marginTop: padding.lg,
-      gap: padding.lg,
+      gap: padding.sm,
     },
     meta: { color: colors.muted, fontSize: 13 },
     language: { color: colors.accent, fontSize: 13, flexShrink: 1 },
+    updated: {
+      color: colors.muted,
+      fontSize: 12,
+      marginLeft: 'auto',
+      textAlign: 'right',
+    },
   });

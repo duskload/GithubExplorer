@@ -15,7 +15,7 @@ function mapRepositoryDetails(dto: RepositoryDetailsDto): RepositoryDetails {
     openIssues: dto.open_issues_count,
     htmlUrl: dto.html_url,
     ownerAvatarUrl: dto.owner.avatar_url,
-    updatedAt: dto.updated_at,
+    updatedAt: dto.updated_at ?? null,
   };
 }
 

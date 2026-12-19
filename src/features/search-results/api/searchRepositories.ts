@@ -33,6 +33,7 @@ function mapSearchResult(dto: SearchResultDto): SearchResult {
     stars: dto.stargazers_count,
     forks: dto.forks_count,
     ownerAvatarUrl: thumbnailAvatarUrl(dto.owner.avatar_url),
+    updatedAt: dto.updated_at ?? null,
   };
 }
 

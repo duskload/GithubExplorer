@@ -77,5 +77,9 @@ Also looked on iOS and Android Profiler, all looks good, no major hangs or leaks
 
 ## What would you improve?
 
-1. Added more test coverage
-2. Added localization, and put all copy / wording into one place and use from there (by one place I've meant on the feature level)
+1. Add more test coverage
+2. Add localization, and put all copy / wording into one place and use from there (by one place I've meant on the feature level)
+3. Improved timezons and time handling
+4. Add E2E tests
+5. Add latest searches (for example - 3 latest searches). Save searches between sessions.
+6. Add more details to repository details screen

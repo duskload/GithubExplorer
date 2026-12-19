@@ -7,7 +7,7 @@ export type RepositoryDetails = {
   openIssues: number;
   htmlUrl: string;
   ownerAvatarUrl: string;
-  updatedAt: string;
+  updatedAt: string | null;
 };
 
 export type RepositoryDetailsDto = {
@@ -19,5 +19,5 @@ export type RepositoryDetailsDto = {
   open_issues_count: number;
   html_url: string;
   owner: { avatar_url: string };
-  updated_at: string;
+  updated_at?: string | null;
 };

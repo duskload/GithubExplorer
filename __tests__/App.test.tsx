@@ -42,6 +42,7 @@ test('maps repository search data and stops paging after a short page', async ()
   );
   expect(page.items[0]?.fullName).toBe('owner/repo');
   expect(page.items[0]?.stars).toBe(1200);
+  expect(page.items[0]?.updatedAt).toBe('2026-01-01T00:00:00Z');
   expect(page.items[0]?.ownerAvatarUrl).toBe(
     'https://example.com/avatar.png?v=4&s=96',
   );

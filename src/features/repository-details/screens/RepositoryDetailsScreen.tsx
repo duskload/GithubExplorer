@@ -15,7 +15,7 @@ import { RequestStatusView } from '../../../shared/components/RequestStatusView'
 import { useIsOffline } from '../../../shared/hooks/useIsOffline';
 import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
-import { formatCount } from '../../../shared/utils/format';
+import { formatCount, formatDate } from '../../../shared/utils/format';
 import { getRepository } from '../api/getRepository';
 import { getRepositoryDetailsErrorMessage } from '../api/errors';
 
@@ -122,7 +122,7 @@ export function RepositoryDetailsScreen({ route }: Props) {
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Last updated</Text>
           <Text style={styles.infoValue}>
-            {new Date(item.updatedAt).toLocaleDateString()}
+            {formatDate(item.updatedAt)}
           </Text>
         </View>
         <ActionButton
