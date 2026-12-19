@@ -1,8 +1,7 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text, ViewStyle } from 'react-native';
 import { padding } from '../theme/tokens';
 import type { AppColors } from '../styles/colors';
-import { useAppTheme } from '../theme/ThemeProvider';
+import { useThemedStyles } from '../hooks/useThemedStyles';
 
 type Props = {
   label: string;
@@ -12,8 +11,7 @@ type Props = {
 };
 
 export function ActionButton({ label, onPress, disabled, style }: Props) {
-  const { colors } = useAppTheme();
-  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const styles = useThemedStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -36,7 +34,7 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     button: {
       backgroundColor: colors.accent,
-      borderRadius: 14,
+      borderRadius: 8,
       minHeight: 52,
       justifyContent: 'center',
       alignItems: 'center',

@@ -25,7 +25,7 @@ test('maps repository search data and stops paging after a short page', async ()
           forks_count: 42,
           open_issues_count: 3,
           html_url: 'https://github.com/owner/repo',
-          owner: { avatar_url: 'https://example.com/avatar.png' },
+          owner: { avatar_url: 'https://example.com/avatar.png?v=4' },
           updated_at: '2026-01-01T00:00:00Z',
         },
       ],
@@ -42,5 +42,8 @@ test('maps repository search data and stops paging after a short page', async ()
   );
   expect(page.items[0]?.fullName).toBe('owner/repo');
   expect(page.items[0]?.stars).toBe(1200);
+  expect(page.items[0]?.ownerAvatarUrl).toBe(
+    'https://example.com/avatar.png?v=4&s=96',
+  );
   expect(page.nextPage).toBeUndefined();
 });

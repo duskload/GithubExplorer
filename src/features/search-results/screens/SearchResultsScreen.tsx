@@ -1,10 +1,11 @@
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ActionButton } from '../../../shared/components/ActionButton';
 import { StateView } from '../../../shared/components/StateView';
+import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { RepositoryCard } from '../components/RepositoryCard';
 
 import { padding } from '../../../shared/theme/tokens';
@@ -19,10 +20,17 @@ import type { AppColors } from '../../../shared/styles/colors';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SearchResults'>;
+const keyExtractor = (item: SearchResult) => String(item.id);
+const emptyResults = (
+  <StateView
+    title="No repositories found"
+    message="Try a different search term."
+  />
+);
 
 export function SearchResultsScreen({ route, navigation }: Props) {
   const { colors } = useAppTheme();
-  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const styles = useThemedStyles(createStyles);
   const { query } = route.params;
   const search = useRepositorySearch(query);
   const repositories = useMemo(
@@ -58,6 +66,58 @@ export function SearchResultsScreen({ route, navigation }: Props) {
     }
   }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
 
+  const refresh = useCallback(() => {
+    refetch();
+  }, [refetch]);
+
+  const header = useMemo(
+    () => (
+      <View style={styles.header}>
+        <Text style={styles.eyebrow}>SEARCH RESULTS</Text>
+        <Text style={styles.title}>{query}</Text>
+        <Text style={styles.subtitle}>
+          {totalCount === undefined
+            ? 'Results'
+            : `${formatCount(totalCount)} repositories found`}
+        </Text>
+        {search.isRefetchError ? (
+          <View style={styles.refreshError} accessibilityRole="alert">
+            <Text style={styles.refreshErrorText}>
+              Refresh failed. Showing previous results.{' '}
+              {getSearchResultsErrorMessage(search.error)}
+            </Text>
+            <ActionButton label="Retry refresh" onPress={refresh} />
+          </View>
+        ) : null}
+      </View>
+    ),
+    [styles, query, totalCount, search.isRefetchError, search.error, refresh],
+  );
+
+  const footer = useMemo(() => {
+    if (search.isFetchingNextPage) {
+      return <ActivityIndicator color={colors.accent} style={styles.footer} />;
+    }
+    if (search.isFetchNextPageError) {
+      return (
+        <View style={styles.footer}>
+          <Text style={styles.footerError}>
+            {getSearchResultsErrorMessage(search.error)}
+          </Text>
+          <ActionButton label="Retry loading more" onPress={fetchNextPage} />
+        </View>
+      );
+    }
+    return null;
+  }, [
+    search.isFetchingNextPage,
+    search.isFetchNextPageError,
+    search.error,
+    colors.accent,
+    styles,
+    fetchNextPage,
+  ]);
+
   if (search.isPending) {
     return (
       <SafeAreaView edges={['bottom']} style={styles.screen}>
@@ -77,9 +137,7 @@ export function SearchResultsScreen({ route, navigation }: Props) {
           title="Search unavailable"
           message={getSearchResultsErrorMessage(search.error)}
           actionLabel="Try again"
-          onAction={() => {
-            refetch();
-          }}
+          onAction={refresh}
         />
       </SafeAreaView>
     );
@@ -90,62 +148,15 @@ export function SearchResultsScreen({ route, navigation }: Props) {
       <FlashList
         data={repositories}
         renderItem={renderItem}
-        keyExtractor={item => String(item.id)}
+        keyExtractor={keyExtractor}
         contentContainerStyle={styles.content}
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         refreshing={search.isRefetching && !search.isFetchingNextPage}
-        onRefresh={() => {
-          refetch();
-        }}
-        ListHeaderComponent={
-          <View style={styles.header}>
-            <Text style={styles.eyebrow}>SEARCH RESULTS</Text>
-            <Text style={styles.title}>{query}</Text>
-            <Text style={styles.subtitle}>
-              {totalCount === undefined
-                ? 'Results'
-                : `${formatCount(totalCount)} repositories found`}
-            </Text>
-            {search.isRefetchError ? (
-              <View style={styles.refreshError} accessibilityRole="alert">
-                <Text style={styles.refreshErrorText}>
-                  Refresh failed. Showing previous results.{' '}
-                  {getSearchResultsErrorMessage(search.error)}
-                </Text>
-                <ActionButton
-                  label="Retry refresh"
-                  onPress={() => {
-                    refetch();
-                  }}
-                />
-              </View>
-            ) : null}
-          </View>
-        }
-        ListEmptyComponent={
-          <StateView
-            title="No repositories found"
-            message="Try a different search term."
-          />
-        }
-        ListFooterComponent={
-          search.isFetchingNextPage ? (
-            <ActivityIndicator color={colors.accent} style={styles.footer} />
-          ) : search.isFetchNextPageError ? (
-            <View style={styles.footer}>
-              <Text style={styles.footerError}>
-                {getSearchResultsErrorMessage(search.error)}
-              </Text>
-              <ActionButton
-                label="Retry loading more"
-                onPress={async () => {
-                  await fetchNextPage();
-                }}
-              />
-            </View>
-          ) : null
-        }
+        onRefresh={refresh}
+        ListHeaderComponent={header}
+        ListEmptyComponent={emptyResults}
+        ListFooterComponent={footer}
       />
     </SafeAreaView>
   );

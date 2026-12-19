@@ -1,8 +1,8 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
-import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { formatCount } from '../../../shared/utils/format';
 
 import type { SearchResult } from '../types/searchResultTypes.ts';
@@ -14,15 +14,17 @@ export const RepositoryCard = memo(function RepositoryCardView({
   repository,
   onPress,
 }: Props) {
-  const { colors } = useAppTheme();
+  const styles = useThemedStyles(createStyles);
 
-  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const handlePress = () => {
+    onPress(repository.fullName);
+  };
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`View ${repository.fullName}`}
-      onPress={() => onPress(repository.fullName)}
+      onPress={handlePress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.heading}>
@@ -39,8 +41,12 @@ export const RepositoryCard = memo(function RepositoryCardView({
         {repository.description || 'No description provided.'}
       </Text>
       <View style={styles.metadata}>
-        <Text style={styles.meta}>★ {formatCount(repository.stars)}</Text>
-        <Text style={styles.meta}>⑂ {formatCount(repository.forks)}</Text>
+        <Text numberOfLines={1} style={styles.meta}>
+          ★ {formatCount(repository.stars)}
+        </Text>
+        <Text numberOfLines={1} style={styles.meta}>
+          ⑂ {formatCount(repository.forks)}
+        </Text>
         {repository.language ? (
           <Text numberOfLines={1} style={styles.language}>
             {repository.language}
@@ -57,9 +63,10 @@ const createStyles = (colors: AppColors) =>
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderWidth: 1,
-      borderRadius: 18,
+      borderRadius: 8,
       padding: padding.lg,
       marginBottom: padding.md,
+      height: 156,
     },
     pressed: { opacity: 0.75 },
     heading: { flexDirection: 'row', alignItems: 'center' },
@@ -77,6 +84,7 @@ const createStyles = (colors: AppColors) =>
       fontSize: 14,
       lineHeight: 21,
       marginTop: padding.md,
+      flex: 1,
     },
     metadata: {
       flexDirection: 'row',

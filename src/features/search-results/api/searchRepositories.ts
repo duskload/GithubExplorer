@@ -18,6 +18,12 @@ type SearchDto = { items: SearchResultDto[]; total_count: number };
 
 const PAGE_SIZE = 30;
 const MAX_SEARCH_RESULTS = 1000; // GitHub Search only exposes the first 1,000 matches.
+const AVATAR_SIZE = 96; // 32-point rows remain sharp on 3x displays.
+
+function thumbnailAvatarUrl(url: string): string {
+  const separator = url.includes('?') ? '&' : '?';
+  return `${url}${separator}s=${AVATAR_SIZE}`;
+}
 
 function mapSearchResult(dto: SearchResultDto): SearchResult {
   return {
@@ -27,7 +33,7 @@ function mapSearchResult(dto: SearchResultDto): SearchResult {
     language: dto.language,
     stars: dto.stargazers_count,
     forks: dto.forks_count,
-    ownerAvatarUrl: dto.owner.avatar_url,
+    ownerAvatarUrl: thumbnailAvatarUrl(dto.owner.avatar_url),
   };
 }
 

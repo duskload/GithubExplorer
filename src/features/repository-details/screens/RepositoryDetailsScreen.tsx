@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Alert,
   Image,
@@ -13,9 +12,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ActionButton } from '../../../shared/components/ActionButton';
 import { StateView } from '../../../shared/components/StateView';
+import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
 import type { AppColors } from '../../../shared/styles/colors';
-import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { formatCount } from '../../../shared/utils/format';
 import type { RootStackParamList } from '../../../app/navigation/types';
 import { getRepository } from '../api/getRepository';
@@ -24,9 +23,7 @@ import { getRepositoryDetailsErrorMessage } from '../utils/repositoryDetailsErro
 type Props = NativeStackScreenProps<RootStackParamList, 'RepositoryDetails'>;
 
 export function RepositoryDetailsScreen({ route }: Props) {
-  const { colors } = useAppTheme();
-
-  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const styles = useThemedStyles(createStyles);
 
   const { fullName } = route.params;
 
@@ -117,7 +114,7 @@ const createStyles = (colors: AppColors) =>
     avatar: {
       width: 64,
       height: 64,
-      borderRadius: 18,
+      borderRadius: 10,
       backgroundColor: colors.elevated,
       marginTop: padding.xl,
       marginBottom: padding.xl,
@@ -144,7 +141,7 @@ const createStyles = (colors: AppColors) =>
       flexDirection: 'row',
       borderColor: colors.border,
       borderWidth: 1,
-      borderRadius: 18,
+      borderRadius: 8,
       backgroundColor: colors.surface,
       paddingVertical: padding.xl,
       marginTop: padding.xxl,

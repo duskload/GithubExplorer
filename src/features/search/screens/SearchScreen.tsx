@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import {
   Alert,
   Keyboard,
@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { ActionButton } from '../../../shared/components/ActionButton';
+import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 
 import type { AppColors } from '../../../shared/styles/colors';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
@@ -28,7 +29,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Search'>;
 export function SearchScreen({ navigation }: Props) {
   const { colors, mode, setMode } = useAppTheme();
 
-  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const styles = useThemedStyles(createStyles);
 
   const draft = useSearchStore(state => state.draft);
   const setDraft = useSearchStore(state => state.setDraft);

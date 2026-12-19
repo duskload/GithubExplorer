@@ -1,9 +1,9 @@
-import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { padding } from '../theme/tokens';
 import type { AppColors } from '../styles/colors';
 import { useAppTheme } from '../theme/ThemeProvider';
 import { ActionButton } from './ActionButton';
+import { useThemedStyles } from '../hooks/useThemedStyles';
 
 type Props = {
   title: string;
@@ -21,7 +21,7 @@ export function StateView({
   onAction,
 }: Props) {
   const { colors } = useAppTheme();
-  const styles = React.useMemo(() => createStyles(colors), [colors]);
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
       {loading ? (
