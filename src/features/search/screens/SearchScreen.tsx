@@ -73,7 +73,7 @@ export function SearchScreen({ navigation }: Props) {
       </View>
       <KeyboardAvoidingView
         style={styles.body}
-        behavior={isIOS ? 'padding' : undefined}
+        behavior={isIOS ? 'padding' : 'height'}
       >
         <ScrollView
           contentContainerStyle={styles.centeredContent}
@@ -92,7 +92,7 @@ export function SearchScreen({ navigation }: Props) {
                 returnKeyType="search"
                 placeholder="Try react native, rust, design system..."
                 placeholderTextColor={colors.muted}
-                value={draft}
+                defaultValue={draft}
                 onChangeText={setDraft}
                 onSubmitEditing={search}
                 style={styles.input}
