@@ -1,4 +1,4 @@
-import { getApiErrorMessage } from '../../../shared/utils/getApiErrorMessage.ts';
+import { getApiErrorMessage } from '../../../shared/utils/getApiErrorMessage';
 
 export function getRepositoryDetailsErrorMessage(error: unknown): string {
   return getApiErrorMessage(error, {

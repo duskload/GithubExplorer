@@ -13,11 +13,12 @@ import { RepositoryCard } from '../components/RepositoryCard';
 import { padding } from '../../../shared/theme/tokens';
 import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { formatCount } from '../../../shared/utils/format';
-import { RootStackParamList, screenTypes } from '../../../app/navigation/types';
+import { screenTypes } from '../../../app/navigation/types';
 import { useRepositorySearch } from '../hooks/useRepositorySearch';
-import { getSearchResultsErrorMessage } from '../api/errors.ts';
+import { getSearchResultsErrorMessage } from '../api/errors';
 
-import type { SearchResult } from '../types/searchResultTypes.ts';
+import type { RootStackParamList } from '../../../app/navigation/types';
+import type { SearchResult } from '../types/searchResultTypes';
 import type { AppColors } from '../../../shared/styles/colors';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 

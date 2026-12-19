@@ -66,6 +66,15 @@ iOS results screen with the React Native performance monitor showing RAM, UI FPS
 
 ![iOS results screen showing RAM, UI FPS, and JS FPS](docs/images/ios-performance.jpg)
 
+**Search timing samples**
+
+For 100 results per page:
+
+- Slower first searches laid out the first result in about **2.4–2.8 seconds**.
+- Repeated searches laid out the first result in about **80–150 ms**.
+
+Also looked on iOS and Android Profiler, all looks good, no major hangs or leaks.
+
 ## What would you improve?
 
 1. Added more test coverage

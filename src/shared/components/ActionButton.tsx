@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
+import type { ViewStyle } from 'react-native';
 import { padding } from '../theme/tokens';
 import type { AppColors } from '../styles/colors';
 import { useThemedStyles } from '../hooks/useThemedStyles';

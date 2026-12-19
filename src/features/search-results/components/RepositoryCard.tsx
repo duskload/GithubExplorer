@@ -5,7 +5,7 @@ import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
 import { formatCount } from '../../../shared/utils/format';
 
-import type { SearchResult } from '../types/searchResultTypes.ts';
+import type { SearchResult } from '../types/searchResultTypes';
 import type { AppColors } from '../../../shared/styles/colors';
 
 type Props = { repository: SearchResult; onPress: (fullName: string) => void };

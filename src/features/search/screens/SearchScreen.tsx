@@ -92,7 +92,7 @@ export function SearchScreen({ navigation }: Props) {
                 returnKeyType="search"
                 placeholder="Try react native, rust, design system..."
                 placeholderTextColor={colors.muted}
-                defaultValue={draft}
+                value={draft}
                 onChangeText={setDraft}
                 onSubmitEditing={search}
                 style={styles.input}

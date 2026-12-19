@@ -17,7 +17,7 @@ import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
 import { formatCount } from '../../../shared/utils/format';
 import { getRepository } from '../api/getRepository';
-import { getRepositoryDetailsErrorMessage } from '../api/errors.ts';
+import { getRepositoryDetailsErrorMessage } from '../api/errors';
 
 import type { RootStackParamList } from '../../../app/navigation/types';
 import type { AppColors } from '../../../shared/styles/colors';

@@ -8,10 +8,10 @@ import {
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { ThemeProvider, useAppTheme } from '../shared/theme/ThemeProvider.tsx';
+import { ThemeProvider, useAppTheme } from '../shared/theme/ThemeProvider';
 import { configureOnlineManager } from '../shared/network/connectivity';
 import { OfflineBanner } from '../shared/components/OfflineBanner';
-import { NavigationRoot } from './navigation/NavigationRoot.tsx';
+import { NavigationRoot } from './navigation/NavigationRoot';
 
 configureOnlineManager();
 

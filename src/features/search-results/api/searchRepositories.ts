@@ -5,7 +5,7 @@ import type {
   SearchResult,
   SearchRepositories,
   SearchResultDto,
-} from '../types/searchResultTypes.ts';
+} from '../types/searchResultTypes';
 
 const SEARCH_REPOSITORIES_ENDPOINT = '/search/repositories';
 
