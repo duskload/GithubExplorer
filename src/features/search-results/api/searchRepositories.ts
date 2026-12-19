@@ -10,7 +10,7 @@ import type {
 const SEARCH_REPOSITORIES_ENDPOINT = '/search/repositories';
 
 // Page size
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 100;
 
 // GitHub Search only exposes the first 1,000 matches.
 const MAX_SEARCH_RESULTS = 1000;

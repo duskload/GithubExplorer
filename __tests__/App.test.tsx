@@ -37,7 +37,7 @@ test('maps repository search data and stops paging after a short page', async ()
   expect(get).toHaveBeenCalledWith(
     '/search/repositories',
     expect.objectContaining({
-      params: { q: 'react native', per_page: 30, page: 1 },
+      params: { q: 'react native', per_page: 100, page: 1 },
     }),
   );
   expect(page.items[0]?.fullName).toBe('owner/repo');

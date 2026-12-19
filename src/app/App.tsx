@@ -48,12 +48,12 @@ function ThemedNavigation() {
   };
   return (
     <View style={[styles.app, { backgroundColor: colors.background }]}>
-      <SafeAreaProvider style={styles.navigation}>
+      <View style={styles.navigation}>
         <NavigationContainer theme={navigationTheme}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           <NavigationRoot />
         </NavigationContainer>
-      </SafeAreaProvider>
+      </View>
       <OfflineBanner />
     </View>
   );

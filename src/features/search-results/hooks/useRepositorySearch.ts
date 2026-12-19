@@ -10,6 +10,8 @@ export function useRepositorySearch(query: string) {
       searchRepositories(query, pageParam, signal),
     getNextPageParam: lastPage => lastPage.nextPage,
     staleTime: 60_000,
+    // Search pages can hold up to 1,000 repositories; release inactive queries promptly.
+    gcTime: 60_000,
     retry: 1,
   });
 }
