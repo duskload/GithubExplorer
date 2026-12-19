@@ -1,30 +1,28 @@
 import { apiClient } from '../../../shared/api/client';
+import { Endpoints } from '../../../shared/api/endpoints.ts';
+
 import type {
+  SearchDto,
   SearchResult,
   SearchRepositories,
+  SearchResultDto,
 } from '../types/searchResultTypes.ts';
 
-type SearchResultDto = {
-  id: number;
-  full_name: string;
-  description: string | null;
-  language: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  owner: { avatar_url: string };
-};
-
-type SearchDto = { items: SearchResultDto[]; total_count: number };
-
+// Page size
 const PAGE_SIZE = 30;
-const MAX_SEARCH_RESULTS = 1000; // GitHub Search only exposes the first 1,000 matches.
-const AVATAR_SIZE = 96; // 32-point rows remain sharp on 3x displays.
+
+// GitHub Search only exposes the first 1,000 matches.
+const MAX_SEARCH_RESULTS = 1000;
+
+// Make it explicit
+const AVATAR_SIZE = 96;
 
 function thumbnailAvatarUrl(url: string): string {
   const separator = url.includes('?') ? '&' : '?';
   return `${url}${separator}s=${AVATAR_SIZE}`;
 }
 
+// Mapping data to predictable object structure
 function mapSearchResult(dto: SearchResultDto): SearchResult {
   return {
     id: dto.id,
@@ -42,10 +40,13 @@ export async function searchRepositories(
   page: number,
   signal?: AbortSignal,
 ): Promise<SearchRepositories> {
-  const { data } = await apiClient.get<SearchDto>('/search/repositories', {
-    params: { q: query, per_page: PAGE_SIZE, page },
-    signal,
-  });
+  const { data } = await apiClient.get<SearchDto>(
+    Endpoints.searchRepositories,
+    {
+      params: { q: query, per_page: PAGE_SIZE, page },
+      signal,
+    },
+  );
 
   const visibleTotal = Math.min(data.total_count, MAX_SEARCH_RESULTS);
   const hasNextPage =

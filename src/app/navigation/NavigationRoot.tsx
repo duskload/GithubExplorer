@@ -1,11 +1,13 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { SearchScreen } from '../../features/search';
-import { SearchResultsScreen } from '../../features/search-results';
-import { RepositoryDetailsScreen } from '../../features/repository-details';
+
+import { SearchScreen } from '../../features/search/screens/SearchScreen';
+import { SearchResultsScreen } from '../../features/search-results/screens/SearchResultsScreen';
+import { RepositoryDetailsScreen } from '../../features/repository-details/screens/RepositoryDetailsScreen';
 import { useAppTheme } from '../../shared/theme/ThemeProvider';
-import type { RootStackParamList } from './types';
 import { screenTypes } from './types';
+
+import type { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

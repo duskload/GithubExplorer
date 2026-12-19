@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatusBar } from 'react-native';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import {
   NavigationContainer,
   DarkTheme,
@@ -7,8 +7,13 @@ import {
 } from '@react-navigation/native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 import { ThemeProvider, useAppTheme } from '../shared/theme/ThemeProvider.tsx';
+import { configureOnlineManager } from '../shared/network/connectivity';
+import { OfflineBanner } from '../shared/components/OfflineBanner';
 import { NavigationRoot } from './navigation/NavigationRoot.tsx';
+
+configureOnlineManager();
 
 // Keep the cache outside render so navigation does not recreate in-flight queries.
 const queryClient = new QueryClient({
@@ -42,9 +47,19 @@ function ThemedNavigation() {
     },
   };
   return (
-    <NavigationContainer theme={navigationTheme}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
-      <NavigationRoot />
-    </NavigationContainer>
+    <View style={[styles.app, { backgroundColor: colors.background }]}>
+      <SafeAreaProvider style={styles.navigation}>
+        <NavigationContainer theme={navigationTheme}>
+          <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+          <NavigationRoot />
+        </NavigationContainer>
+      </SafeAreaProvider>
+      <OfflineBanner />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  app: { flex: 1 },
+  navigation: { flex: 1 },
+});

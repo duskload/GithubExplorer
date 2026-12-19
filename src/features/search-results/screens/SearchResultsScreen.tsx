@@ -4,8 +4,10 @@ import { FlashList } from '@shopify/flash-list';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ActionButton } from '../../../shared/components/ActionButton';
-import { StateView } from '../../../shared/components/StateView';
+import { RequestStatusView } from '../../../shared/components/RequestStatusView';
+import { useIsOffline } from '../../../shared/hooks/useIsOffline';
 import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
+import { EmptyResults } from '../components/EmptyResults';
 import { RepositoryCard } from '../components/RepositoryCard';
 
 import { padding } from '../../../shared/theme/tokens';
@@ -13,30 +15,28 @@ import { useAppTheme } from '../../../shared/theme/ThemeProvider';
 import { formatCount } from '../../../shared/utils/format';
 import { RootStackParamList, screenTypes } from '../../../app/navigation/types';
 import { useRepositorySearch } from '../hooks/useRepositorySearch';
-import { getSearchResultsErrorMessage } from '../utils/searchResultsError';
+import { getSearchResultsErrorMessage } from '../api/errors.ts';
 
 import type { SearchResult } from '../types/searchResultTypes.ts';
 import type { AppColors } from '../../../shared/styles/colors';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SearchResults'>;
+
 const keyExtractor = (item: SearchResult) => String(item.id);
-const emptyResults = (
-  <StateView
-    title="No repositories found"
-    message="Try a different search term."
-  />
-);
 
 export function SearchResultsScreen({ route, navigation }: Props) {
-  const { colors } = useAppTheme();
-  const styles = useThemedStyles(createStyles);
   const { query } = route.params;
+
+  const { colors } = useAppTheme();
+  const offline = useIsOffline();
+  const styles = useThemedStyles(createStyles);
   const search = useRepositorySearch(query);
   const repositories = useMemo(
     () => search.data?.pages.flatMap(page => page.items) ?? [],
     [search.data],
   );
+
   const totalCount = search.data?.pages[0]?.totalCount;
 
   const openRepository = useCallback(
@@ -61,14 +61,16 @@ export function SearchResultsScreen({ route, navigation }: Props) {
   } = search;
 
   const loadMore = useCallback(async () => {
-    if (hasNextPage && !isFetching && !isFetchNextPageError) {
+    if (!offline && hasNextPage && !isFetching && !isFetchNextPageError) {
       await fetchNextPage();
     }
-  }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
+  }, [offline, hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
 
   const refresh = useCallback(() => {
-    refetch();
-  }, [refetch]);
+    if (!offline) {
+      refetch();
+    }
+  }, [offline, refetch]);
 
   const header = useMemo(
     () => (
@@ -80,7 +82,7 @@ export function SearchResultsScreen({ route, navigation }: Props) {
             ? 'Results'
             : `${formatCount(totalCount)} repositories found`}
         </Text>
-        {search.isRefetchError ? (
+        {!offline && search.isRefetchError ? (
           <View style={styles.refreshError} accessibilityRole="alert">
             <Text style={styles.refreshErrorText}>
               Refresh failed. Showing previous results.{' '}
@@ -91,10 +93,21 @@ export function SearchResultsScreen({ route, navigation }: Props) {
         ) : null}
       </View>
     ),
-    [styles, query, totalCount, search.isRefetchError, search.error, refresh],
+    [
+      styles,
+      query,
+      totalCount,
+      offline,
+      search.isRefetchError,
+      search.error,
+      refresh,
+    ],
   );
 
   const footer = useMemo(() => {
+    if (offline) {
+      return null;
+    }
     if (search.isFetchingNextPage) {
       return <ActivityIndicator color={colors.accent} style={styles.footer} />;
     }
@@ -110,6 +123,7 @@ export function SearchResultsScreen({ route, navigation }: Props) {
     }
     return null;
   }, [
+    offline,
     search.isFetchingNextPage,
     search.isFetchNextPageError,
     search.error,
@@ -120,26 +134,31 @@ export function SearchResultsScreen({ route, navigation }: Props) {
 
   if (search.isPending) {
     return (
-      <SafeAreaView edges={['bottom']} style={styles.screen}>
-        <StateView
-          title="Searching repositories"
-          message={`Finding projects for “${query}”`}
-          loading
-        />
-      </SafeAreaView>
+      <RequestStatusView
+        status="loading"
+        title={offline ? 'You’re offline' : 'Searching repositories'}
+        message={
+          offline
+            ? 'Connect to the internet to search. Results will load when you reconnect.'
+            : `Finding projects for “${query}”`
+        }
+        paused={offline}
+      />
     );
   }
 
   if (search.isError && !search.data) {
     return (
-      <SafeAreaView edges={['bottom']} style={styles.screen}>
-        <StateView
-          title="Search unavailable"
-          message={getSearchResultsErrorMessage(search.error)}
-          actionLabel="Try again"
-          onAction={refresh}
-        />
-      </SafeAreaView>
+      <RequestStatusView
+        status="error"
+        title={offline ? 'You’re offline' : 'Search unavailable'}
+        message={
+          offline
+            ? 'Connect to the internet to search repositories.'
+            : getSearchResultsErrorMessage(search.error)
+        }
+        onRetry={offline ? undefined : refresh}
+      />
     );
   }
 
@@ -153,9 +172,9 @@ export function SearchResultsScreen({ route, navigation }: Props) {
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         refreshing={search.isRefetching && !search.isFetchingNextPage}
-        onRefresh={refresh}
+        onRefresh={offline ? undefined : refresh}
         ListHeaderComponent={header}
-        ListEmptyComponent={emptyResults}
+        ListEmptyComponent={EmptyResults}
         ListFooterComponent={footer}
       />
     </SafeAreaView>

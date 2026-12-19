@@ -132,7 +132,7 @@ const createStyles = (colors: AppColors) =>
     },
     modeButton: {
       backgroundColor: colors.elevated,
-      borderRadius: 12,
+      borderRadius: 8,
       paddingHorizontal: padding.md,
       paddingVertical: padding.sm,
       marginLeft: padding.sm,
@@ -167,7 +167,7 @@ const createStyles = (colors: AppColors) =>
       backgroundColor: colors.surface,
       borderColor: colors.border,
       borderWidth: 1,
-      borderRadius: 14,
+      borderRadius: 8,
       minHeight: 54,
       paddingHorizontal: padding.lg,
       fontSize: 15,

@@ -1,18 +1,11 @@
 import { apiClient } from '../../../shared/api/client';
-import type { RepositoryDetails } from '../types/repositoryDetails';
+import { Endpoints } from '../../../shared/api/endpoints.ts';
+import type {
+  RepositoryDetails,
+  RepositoryDetailsDto,
+} from '../types/repositoryDetails';
 
-type RepositoryDetailsDto = {
-  full_name: string;
-  description: string | null;
-  language: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  open_issues_count: number;
-  html_url: string;
-  owner: { avatar_url: string };
-  updated_at: string;
-};
-
+// Mapping api response to predictable model
 function mapRepositoryDetails(dto: RepositoryDetailsDto): RepositoryDetails {
   return {
     fullName: dto.full_name,
@@ -33,8 +26,12 @@ export async function getRepository(
 ): Promise<RepositoryDetails> {
   // Encode each path segment so owner/repo remains two segments.
   const path = fullName.split('/').map(encodeURIComponent).join('/');
-  const { data } = await apiClient.get<RepositoryDetailsDto>(`/repos/${path}`, {
-    signal,
-  });
+
+  const { data } = await apiClient.get<RepositoryDetailsDto>(
+    Endpoints.repositoryDetails(path),
+    {
+      signal,
+    },
+  );
   return mapRepositoryDetails(data);
 }

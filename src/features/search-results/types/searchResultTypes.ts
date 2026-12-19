@@ -13,3 +13,15 @@ export type SearchRepositories = {
   totalCount: number;
   nextPage: number | undefined;
 };
+
+export type SearchDto = { items: SearchResultDto[]; total_count: number };
+
+export type SearchResultDto = {
+  id: number;
+  full_name: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  owner: { avatar_url: string };
+};

@@ -9,20 +9,24 @@ import {
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+
 import { ActionButton } from '../../../shared/components/ActionButton';
-import { StateView } from '../../../shared/components/StateView';
+import { RequestStatusView } from '../../../shared/components/RequestStatusView';
+import { useIsOffline } from '../../../shared/hooks/useIsOffline';
 import { useThemedStyles } from '../../../shared/hooks/useThemedStyles';
 import { padding } from '../../../shared/theme/tokens';
-import type { AppColors } from '../../../shared/styles/colors';
 import { formatCount } from '../../../shared/utils/format';
-import type { RootStackParamList } from '../../../app/navigation/types';
 import { getRepository } from '../api/getRepository';
-import { getRepositoryDetailsErrorMessage } from '../utils/repositoryDetailsError';
+import { getRepositoryDetailsErrorMessage } from '../api/errors.ts';
+
+import type { RootStackParamList } from '../../../app/navigation/types';
+import type { AppColors } from '../../../shared/styles/colors';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RepositoryDetails'>;
 
 export function RepositoryDetailsScreen({ route }: Props) {
+  const offline = useIsOffline();
   const styles = useThemedStyles(createStyles);
 
   const { fullName } = route.params;
@@ -36,24 +40,37 @@ export function RepositoryDetailsScreen({ route }: Props) {
 
   if (repository.isPending) {
     return (
-      <SafeAreaView edges={['bottom']} style={styles.screen}>
-        <StateView title="Loading repository" loading />
-      </SafeAreaView>
+      <RequestStatusView
+        status="loading"
+        title={offline ? 'You’re offline' : 'Loading repository'}
+        message={
+          offline
+            ? 'Connect to the internet to load this repository. It will open when you reconnect.'
+            : undefined
+        }
+        paused={offline}
+      />
     );
   }
 
-  if (repository.isError) {
+  if (repository.isError && !repository.data) {
     return (
-      <SafeAreaView edges={['bottom']} style={styles.screen}>
-        <StateView
-          title="Repository unavailable"
-          message={getRepositoryDetailsErrorMessage(repository.error)}
-          actionLabel="Try again"
-          onAction={() => {
-            repository.refetch();
-          }}
-        />
-      </SafeAreaView>
+      <RequestStatusView
+        status="error"
+        title={offline ? 'You’re offline' : 'Repository unavailable'}
+        message={
+          offline
+            ? 'Connect to the internet to load this repository.'
+            : getRepositoryDetailsErrorMessage(repository.error)
+        }
+        onRetry={
+          offline
+            ? undefined
+            : () => {
+                repository.refetch();
+              }
+        }
+      />
     );
   }
 
@@ -61,6 +78,21 @@ export function RepositoryDetailsScreen({ route }: Props) {
   return (
     <SafeAreaView edges={['bottom']} style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
+        {!offline && repository.isError ? (
+          <View style={styles.refreshError} accessibilityRole="alert">
+            <Text style={styles.refreshErrorText}>
+              Could not refresh. Showing previously loaded details.{' '}
+              {getRepositoryDetailsErrorMessage(repository.error)}
+            </Text>
+            <ActionButton
+              label="Retry refresh"
+              disabled={repository.isFetching}
+              onPress={() => {
+                repository.refetch();
+              }}
+            />
+          </View>
+        ) : null}
         <Image source={{ uri: item.ownerAvatarUrl }} style={styles.avatar} />
         <Text style={styles.eyebrow}>REPOSITORY</Text>
         <Text style={styles.title}>{item.fullName}</Text>
@@ -95,6 +127,7 @@ export function RepositoryDetailsScreen({ route }: Props) {
         </View>
         <ActionButton
           label="Open on GitHub ↗"
+          disabled={offline}
           onPress={() => {
             Linking.openURL(item.htmlUrl).catch(() =>
               Alert.alert('Could not open GitHub', 'Please try again.'),
@@ -111,6 +144,15 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     content: { padding: padding.xl },
+    refreshError: {
+      backgroundColor: colors.surface,
+      borderColor: colors.error,
+      borderWidth: 1,
+      borderRadius: 8,
+      padding: padding.lg,
+      marginBottom: padding.lg,
+    },
+    refreshErrorText: { color: colors.error, marginBottom: padding.md },
     avatar: {
       width: 64,
       height: 64,
